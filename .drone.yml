@@ -80,12 +80,12 @@ steps:
 #     when:
 #       status: [success, failure]
 
-trigger:
-  branch:
-    - main
-  event:
-    - push
-    - pull_request
+# trigger:
+#   branch:
+#     - main
+#   event:
+#     - push
+#     - pull_request
 
 # volumes:
 #   - name: cache
