@@ -23,6 +23,22 @@ steps:
     depends_on:
       - install-frontend
 
+  - name: setup-terraform-backend
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform/backend
+      - terraform init
+      - terraform apply -auto-approve
+    when:
+      event: promote
+      target: setup-backend
+
   - name: terraform-init
     image: hashicorp/terraform:1.5
     environment:
@@ -53,7 +69,6 @@ steps:
       - find .
       - cd terraform
       - terraform plan -out=plan.tfplan
-      
     depends_on:
       - terraform-init
       - build-frontend
@@ -70,7 +85,6 @@ steps:
         from_secret: aws_secret_access_key
       AWS_DEFAULT_REGION: eu-west-2
     commands:
-      
       - cd terraform
       - terraform apply -auto-approve plan.tfplan
     depends_on:
@@ -78,6 +92,22 @@ steps:
     when:
       branch:
         - main
+
+trigger:
+  branch:
+    - main
+  event:
+    - push
+    - pull_request
+    - promote
+
+volumes:
+   - name: cache
+     temp: {}
+   - name: cachenpm
+     temp: {}
+   - name: cacheterraform
+     temp: {}
 
 #   - name: notify-success
 #     image: plugins/slack
@@ -87,31 +117,16 @@ steps:
 #       channel: deployments
 #       template: >
 #         {{#success build.status}}
-#           ✅ Frontend deployment successful!
+#           Frontend deployment successful!
 #           *{{repo.name}}* - Build #{{build.number}}
 #           Branch: {{build.branch}}
 #           Commit: {{build.commit}}
 #           CloudFront URL will be available in a few minutes.
 #         {{else}}
-#           ❌ Frontend deployment failed!
+#           Frontend deployment failed!
 #           *{{repo.name}}* - Build #{{build.number}}
 #           Branch: {{build.branch}}
 #           Commit: {{build.commit}}
 #         {{/success}}
 #     when:
 #       status: [success, failure]
-
-trigger:
-  branch:
-    - main
-  event:
-    - push
-    - pull_request
-
-volumes:
-   - name: cache
-     temp: {}
-   - name: cachenpm
-     temp: {}
-   - name: cacheterraform
-     temp: {}

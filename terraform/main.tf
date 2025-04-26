@@ -6,6 +6,14 @@ terraform {
     }
   }
   required_version = ">= 1.2.0"
+
+  backend "s3" {
+    bucket         = "clean-air-zone-terraform-state"
+    key            = "frontend/terraform.tfstate"
+    region         = "eu-west-2"
+    dynamodb_table = "clean-air-zone-terraform-locks"
+    encrypt        = true
+  }
 }
 
 provider "aws" {
