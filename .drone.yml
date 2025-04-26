@@ -1,0 +1,113 @@
+kind: pipeline
+type: docker
+name: deploy-frontend
+
+steps:
+  - name: install-frontend
+    image: node:19
+    commands:
+      - cd frontend
+      - npm install
+
+  - name: build-frontend
+    image: node:19
+    commands:
+      - cd frontend
+      - npm run build
+
+  - name: terraform-init
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform
+      - terraform init
+
+  - name: terraform-plan
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform
+      - terraform plan -out=plan.tfplan
+    depends_on:
+      - terraform-init
+
+  - name: terraform-apply
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform
+      - terraform apply -auto-approve plan.tfplan
+    depends_on:
+      - terraform-plan
+    when:
+      branch:
+        - main
+
+  - name: notify-success
+    image: plugins/slack
+    settings:
+      webhook:
+        from_secret: slack_webhook
+      channel: deployments
+      template: >
+        {{#success build.status}}
+          ✅ Frontend deployment successful!
+          *{{repo.name}}* - Build #{{build.number}}
+          Branch: {{build.branch}}
+          Commit: {{build.commit}}
+          CloudFront URL will be available in a few minutes.
+        {{else}}
+          ❌ Frontend deployment failed!
+          *{{repo.name}}* - Build #{{build.number}}
+          Branch: {{build.branch}}
+          Commit: {{build.commit}}
+        {{/success}}
+    when:
+      status: [success, failure]
+
+trigger:
+  branch:
+    - main
+  event:
+    - push
+    - pull_request
+
+volumes:
+  - name: cache
+    temp: {}
+
+---
+kind: secret
+name: aws_access_key_id
+get:
+  path: aws/credentials
+  name: access_key_id
+
+---
+kind: secret
+name: aws_secret_access_key
+get:
+  path: aws/credentials
+  name: secret_access_key
+
+---
+kind: secret
+name: slack_webhook
+get:
+  path: slack
+  name: webhook_url
