@@ -1,0 +1,26 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.govuk-width-container,
+.govuk-main-wrapper {
+  background: #ffffff;
+}
+
+.govuk-header {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #0b0c0c !important;
+  color: #ffffff;
+  padding: 15px 0;
+  border-bottom: 10px solid #1d70b8;
+}
+
+.govuk-header__container {
+  border-bottom: 0;
+  padding: 0 30px;
+}

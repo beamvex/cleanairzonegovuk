@@ -1,0 +1,69 @@
+$govuk-assets-path: "~govuk-frontend/dist/govuk/assets/";
+$govuk-font-family: "GDS Transport", arial, sans-serif;
+
+@import "govuk-frontend/dist/govuk/all";
+
+html, 
+body, 
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.govuk-template__body {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background-color: govuk-colour("white");
+}
+
+.govuk-header {
+  background-color: govuk-colour("black");
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 15px 0 0 0;
+  margin: 0;
+  border-bottom: 10px solid govuk-colour("blue");
+}
+
+.govuk-header__container {
+  border-bottom: none;
+  margin: 0;
+  padding: 20px 30px;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.govuk-header__logo {
+  padding-right: 30px;
+  margin-top: 5px;
+}
+
+.govuk-header__content {
+  padding-left: 30px;
+  margin-top: 5px;
+}
+
+.govuk-width-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.govuk-main-wrapper {
+  flex: 1 0 auto;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.govuk-footer {
+  margin-top: auto;
+}
