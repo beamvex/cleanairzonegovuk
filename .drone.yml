@@ -46,6 +46,7 @@ steps:
     commands:
       - cd terraform
       - terraform plan -out=plan.tfplan
+      - find ..
     depends_on:
       - terraform-init
       - build-frontend
@@ -59,6 +60,7 @@ steps:
         from_secret: aws_secret_access_key
       AWS_DEFAULT_REGION: eu-west-2
     commands:
+      - find .
       - cd terraform
       - terraform apply -auto-approve plan.tfplan
     depends_on:
