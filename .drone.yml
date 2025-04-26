@@ -13,6 +13,7 @@ steps:
     image: node:23
     commands:
       - cd frontend
+      - find .
       - npm run build
 
   - name: terraform-init
