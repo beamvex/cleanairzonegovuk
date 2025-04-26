@@ -8,24 +8,17 @@ steps:
     volumes:
       - name: cachenpm
         path: /root/.npm
-      - name: cachenodemodules
-        path: /root/node_modules
     commands:
       - cd frontend
       - npm install
-      - pwd
-      - ls -al
 
   - name: build-frontend
     image: node:23
     volumes:
       - name: cachenpm
         path: /root/.npm
-      - name: cachenodemodules
-        path: /root/node_modules
     commands:
       - cd frontend
-      - find .
       - npm run build
     depends_on:
       - install-frontend
@@ -55,6 +48,7 @@ steps:
       - terraform plan -out=plan.tfplan
     depends_on:
       - terraform-init
+      - build-frontend
 
   - name: terraform-apply
     image: hashicorp/terraform:1.5
@@ -95,17 +89,15 @@ steps:
 #     when:
 #       status: [success, failure]
 
-# trigger:
-#   branch:
-#     - main
-#   event:
-#     - push
-#     - pull_request
+trigger:
+  branch:
+    - main
+  event:
+    - push
+    - pull_request
 
 volumes:
    - name: cache
      temp: {}
    - name: cachenpm
-     temp: {}
-   - name: cachenodemodules
      temp: {}
