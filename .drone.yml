@@ -87,7 +87,7 @@ steps:
 #     - push
 #     - pull_request
 
-# volumes:
-#   - name: cache
-#     temp: {}
+volumes:
+   - name: cache
+     temp: {}
 
