@@ -8,21 +8,27 @@ steps:
     volumes:
       - name: cachenpm
         path: /root/.npm
-        temp: {}
+      - name: cachenodemodules
+        path: /root/node_modules
     commands:
       - cd frontend
       - npm install
+      - pwd
+      - ls -al
 
   - name: build-frontend
     image: node:23
     volumes:
       - name: cachenpm
         path: /root/.npm
-        temp: {}
+      - name: cachenodemodules
+        path: /root/node_modules
     commands:
       - cd frontend
       - find .
       - npm run build
+    depends_on:
+      - install-frontend
 
   - name: terraform-init
     image: hashicorp/terraform:1.5
@@ -101,4 +107,5 @@ volumes:
      temp: {}
    - name: cachenpm
      temp: {}
-     
+   - name: cachenodemodules
+     temp: {}
