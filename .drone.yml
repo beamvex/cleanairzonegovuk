@@ -4,7 +4,7 @@ name: deploy-frontend
 
 steps:
   - name: install-frontend
-    image: node:19
+    image: node:23
     commands:
       - cd frontend
       - npm install
@@ -80,12 +80,12 @@ steps:
 #     when:
 #       status: [success, failure]
 
-# trigger:
-#   branch:
-#     - main
-#   event:
-#     - push
-#     - pull_request
+trigger:
+  branch:
+    - main
+  event:
+    - push
+    - pull_request
 
 # volumes:
 #   - name: cache
