@@ -34,9 +34,15 @@ steps:
     commands:
       - cd terraform
       - terraform init
+    volumes:
+      - name: cacheterraform
+        path: ./terraform/.terraform
 
   - name: terraform-plan
     image: hashicorp/terraform:1.5
+    volumes:
+      - name: cacheterraform
+        path: ./terraform/.terraform
     environment:
       AWS_ACCESS_KEY_ID:
         from_secret: aws_access_key_id
@@ -54,6 +60,9 @@ steps:
 
   - name: terraform-apply
     image: hashicorp/terraform:1.5
+    volumes:
+      - name: cacheterraform
+        path: ./terraform/.terraform
     environment:
       AWS_ACCESS_KEY_ID:
         from_secret: aws_access_key_id
@@ -103,4 +112,6 @@ volumes:
    - name: cache
      temp: {}
    - name: cachenpm
+     temp: {}
+   - name: cacheterraform
      temp: {}
