@@ -5,12 +5,20 @@ name: deploy-frontend
 steps:
   - name: install-frontend
     image: node:23
+    volumes:
+      - name: cachenpm
+        path: /root/.npm
+        temp: {}
     commands:
       - cd frontend
       - npm install
 
   - name: build-frontend
     image: node:23
+    volumes:
+      - name: cachenpm
+        path: /root/.npm
+        temp: {}
     commands:
       - cd frontend
       - find .
@@ -91,4 +99,6 @@ steps:
 volumes:
    - name: cache
      temp: {}
-
+   - name: cachenpm
+     temp: {}
+     
