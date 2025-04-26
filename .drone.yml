@@ -91,23 +91,3 @@ volumes:
   - name: cache
     temp: {}
 
----
-kind: secret
-name: aws_access_key_id
-get:
-  path: aws/credentials
-  name: access_key_id
-
----
-kind: secret
-name: aws_secret_access_key
-get:
-  path: aws/credentials
-  name: secret_access_key
-
----
-kind: secret
-name: slack_webhook
-get:
-  path: slack
-  name: webhook_url
