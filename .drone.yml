@@ -9,54 +9,54 @@ steps:
       - cd frontend
       - npm install
 
-#   - name: build-frontend
-#     image: node:19
-#     commands:
-#       - cd frontend
-#       - npm run build
+  - name: build-frontend
+    image: node:23
+    commands:
+      - cd frontend
+      - npm run build
 
-#   - name: terraform-init
-#     image: hashicorp/terraform:1.5
-#     environment:
-#       AWS_ACCESS_KEY_ID:
-#         from_secret: aws_access_key_id
-#       AWS_SECRET_ACCESS_KEY:
-#         from_secret: aws_secret_access_key
-#       AWS_DEFAULT_REGION: eu-west-2
-#     commands:
-#       - cd terraform
-#       - terraform init
+  - name: terraform-init
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform
+      - terraform init
 
-#   - name: terraform-plan
-#     image: hashicorp/terraform:1.5
-#     environment:
-#       AWS_ACCESS_KEY_ID:
-#         from_secret: aws_access_key_id
-#       AWS_SECRET_ACCESS_KEY:
-#         from_secret: aws_secret_access_key
-#       AWS_DEFAULT_REGION: eu-west-2
-#     commands:
-#       - cd terraform
-#       - terraform plan -out=plan.tfplan
-#     depends_on:
-#       - terraform-init
+  - name: terraform-plan
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform
+      - terraform plan -out=plan.tfplan
+    depends_on:
+      - terraform-init
 
-#   - name: terraform-apply
-#     image: hashicorp/terraform:1.5
-#     environment:
-#       AWS_ACCESS_KEY_ID:
-#         from_secret: aws_access_key_id
-#       AWS_SECRET_ACCESS_KEY:
-#         from_secret: aws_secret_access_key
-#       AWS_DEFAULT_REGION: eu-west-2
-#     commands:
-#       - cd terraform
-#       - terraform apply -auto-approve plan.tfplan
-#     depends_on:
-#       - terraform-plan
-#     when:
-#       branch:
-#         - main
+  - name: terraform-apply
+    image: hashicorp/terraform:1.5
+    environment:
+      AWS_ACCESS_KEY_ID:
+        from_secret: aws_access_key_id
+      AWS_SECRET_ACCESS_KEY:
+        from_secret: aws_secret_access_key
+      AWS_DEFAULT_REGION: eu-west-2
+    commands:
+      - cd terraform
+      - terraform apply -auto-approve plan.tfplan
+    depends_on:
+      - terraform-plan
+    when:
+      branch:
+        - main
 
 #   - name: notify-success
 #     image: plugins/slack
