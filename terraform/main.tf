@@ -12,6 +12,17 @@ provider "aws" {
   region = var.aws_region
 }
 
+# Build frontend application
+resource "null_resource" "frontend_build" {
+  provisioner "local-exec" {
+    command = "cd ../frontend && npm install && npm run build"
+  }
+
+  triggers = {
+    always_run = "${timestamp()}"
+  }
+}
+
 # S3 bucket for static website hosting
 resource "aws_s3_bucket" "frontend" {
   bucket = var.bucket_name
@@ -41,6 +52,19 @@ resource "aws_s3_bucket_website_configuration" "frontend" {
   error_document {
     key = "index.html"
   }
+}
+
+# Upload frontend files to S3
+resource "aws_s3_object" "frontend_files" {
+  for_each = fileset("../frontend/dist", "**/*")
+
+  bucket = aws_s3_bucket.frontend.id
+  key    = each.value
+  source = "../frontend/dist/${each.value}"
+  etag   = filemd5("../frontend/dist/${each.value}")
+  content_type = lookup(local.mime_types, regex("\\.[^.]+$", each.value), null)
+
+  depends_on = [null_resource.frontend_build]
 }
 
 # Bucket policy to allow CloudFront access
@@ -128,4 +152,6 @@ resource "aws_cloudfront_distribution" "frontend" {
     Name        = "Clean Air Zone Frontend"
     Environment = var.environment
   }
+
+  depends_on = [aws_s3_object.frontend_files]
 }
