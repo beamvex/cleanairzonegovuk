@@ -36,13 +36,13 @@ steps:
       - terraform init
     volumes:
       - name: cacheterraform
-        path: ./terraform/.terraform
+        path: /drone/src/terraform/.terraform
 
   - name: terraform-plan
     image: hashicorp/terraform:1.5
     volumes:
       - name: cacheterraform
-        path: ./terraform/.terraform
+        path: /drone/src/terraform/.terraform
     environment:
       AWS_ACCESS_KEY_ID:
         from_secret: aws_access_key_id
@@ -62,7 +62,7 @@ steps:
     image: hashicorp/terraform:1.5
     volumes:
       - name: cacheterraform
-        path: ./terraform/.terraform
+        path: /drone/src/terraform/.terraform
     environment:
       AWS_ACCESS_KEY_ID:
         from_secret: aws_access_key_id
