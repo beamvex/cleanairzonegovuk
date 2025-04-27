@@ -108,7 +108,8 @@ volumes:
    - name: cachenpm
      temp: {}
    - name: cacheterraform
-     temp: {}
+     host:
+       path: /var/cache/terraform
 
 #   - name: notify-success
 #     image: plugins/slack
