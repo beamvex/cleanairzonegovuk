@@ -20,6 +20,12 @@ provider "aws" {
   region = var.aws_region
 }
 
+# Provider for ACM Certificate (must be in us-east-1 for CloudFront)
+provider "aws" {
+  alias  = "us_east_1"
+  region = "us-east-1"
+}
+
 # S3 bucket for static website hosting
 resource "aws_s3_bucket" "frontend" {
   bucket = var.bucket_name
@@ -63,6 +69,23 @@ resource "aws_s3_object" "frontend_files" {
 
 }
 
+# ACM Certificate
+resource "aws_acm_certificate" "frontend" {
+  provider                  = aws.us_east_1
+  domain_name              = var.domain_name
+  subject_alternative_names = ["www.${var.domain_name}"]
+  validation_method        = "EMAIL"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+
+  tags = {
+    Name        = "Clean Air Zone Frontend Certificate"
+    Environment = var.environment
+  }
+}
+
 # Bucket policy to allow CloudFront access
 resource "aws_s3_bucket_policy" "frontend" {
   bucket = aws_s3_bucket.frontend.id
@@ -101,6 +124,7 @@ resource "aws_cloudfront_distribution" "frontend" {
   enabled             = true
   is_ipv6_enabled    = true
   default_root_object = "index.html"
+  aliases            = [var.domain_name, "www.${var.domain_name}"]
   price_class        = "PriceClass_100"
 
   origin {
@@ -141,7 +165,9 @@ resource "aws_cloudfront_distribution" "frontend" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate.frontend.arn
+    minimum_protocol_version = "TLSv1.2_2021"
+    ssl_support_method       = "sni-only"
   }
 
   tags = {

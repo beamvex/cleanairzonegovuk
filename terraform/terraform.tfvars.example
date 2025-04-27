@@ -1,0 +1,4 @@
+aws_region  = "eu-west-2"
+environment = "production"
+bucket_name = "cleanairzoneguk-frontend"
+domain_name = "cleanairzone.gov.uk"

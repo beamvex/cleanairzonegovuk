@@ -15,6 +15,11 @@ variable "bucket_name" {
   type        = string
 }
 
+variable "domain_name" {
+  description = "Domain name for the CloudFront distribution"
+  type        = string
+}
+
 locals {
   s3_origin_id = "clean-air-zone-frontend-origin"
   
