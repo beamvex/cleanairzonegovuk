@@ -100,6 +100,7 @@ trigger:
     - push
     - pull_request
     - promote
+    - custom
 
 volumes:
    - name: cache
