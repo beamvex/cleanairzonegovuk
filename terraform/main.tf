@@ -61,7 +61,6 @@ resource "aws_s3_object" "frontend_files" {
   etag   = filemd5("../frontend/dist/${each.value}")
   content_type = lookup(local.mime_types, regex("\\.[^.]+$", each.value), null)
 
-  depends_on = [null_resource.frontend_build]
 }
 
 # Bucket policy to allow CloudFront access
