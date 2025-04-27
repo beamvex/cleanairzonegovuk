@@ -49,9 +49,12 @@ steps:
       AWS_DEFAULT_REGION: eu-west-2
     commands:
       - cd terraform
+      - find .
       - cp .terraform/.terraform.lock.hcl . || FAILED=true
       - terraform init
+      - find .
       - cp .terraform.lock.hcl .terraform/
+      
     volumes:
       - name: cacheterraform
         path: /drone/src/terraform/.terraform
