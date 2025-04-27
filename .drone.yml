@@ -49,6 +49,7 @@ steps:
       AWS_DEFAULT_REGION: eu-west-2
     commands:
       - cd terraform
+      - find .
       - terraform init
     volumes:
       - name: cacheterraform
@@ -66,7 +67,6 @@ steps:
         from_secret: aws_secret_access_key
       AWS_DEFAULT_REGION: eu-west-2
     commands:
-      - find .
       - cd terraform
       - terraform plan -out=plan.tfplan
     depends_on:
