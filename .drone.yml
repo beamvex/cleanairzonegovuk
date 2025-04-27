@@ -49,7 +49,7 @@ steps:
       AWS_DEFAULT_REGION: eu-west-2
     commands:
       - cd terraform
-      - cp .terraform/.terraform.lock.hcl .
+      - cp .terraform/.terraform.lock.hcl . || FAILED=true
       - terraform init
       - cp .terraform.lock.hcl .terraform/
     volumes:
