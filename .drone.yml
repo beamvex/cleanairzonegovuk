@@ -67,7 +67,7 @@ steps:
       AWS_SECRET_ACCESS_KEY:
         from_secret: aws_secret_access_key
       AWS_DEFAULT_REGION: eu-west-2
-      TF_VARS_bucket_name: cleanairzoneguk-frontend
+      TF_VAR_bucket_name: cleanairzoneguk-frontend
     commands:
       - cd terraform
       - terraform plan -out=plan.tfplan
