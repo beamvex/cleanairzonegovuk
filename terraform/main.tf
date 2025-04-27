@@ -20,17 +20,6 @@ provider "aws" {
   region = var.aws_region
 }
 
-# Build frontend application
-resource "null_resource" "frontend_build" {
-  provisioner "local-exec" {
-    command = "cd ../frontend && npm install && npm run build"
-  }
-
-  triggers = {
-    always_run = "${timestamp()}"
-  }
-}
-
 # S3 bucket for static website hosting
 resource "aws_s3_bucket" "frontend" {
   bucket = var.bucket_name
