@@ -49,8 +49,8 @@ steps:
       AWS_DEFAULT_REGION: eu-west-2
     commands:
       - cd terraform
-      - find .
       - terraform init
+      - find .
     volumes:
       - name: cacheterraform
         path: /drone/src/terraform/.terraform
