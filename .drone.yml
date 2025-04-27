@@ -52,12 +52,16 @@ steps:
       - terraform init
       - find .
     volumes:
+      - name: cachetflock
+        path: /drone/src/terraform/.terraform.lock.hcl
       - name: cacheterraform
         path: /drone/src/terraform/.terraform
 
   - name: terraform-plan
     image: hashicorp/terraform:1.5
     volumes:
+      - name: cachetflock
+        path: /drone/src/terraform/.terraform.lock.hcl
       - name: cacheterraform
         path: /drone/src/terraform/.terraform
     environment:
@@ -76,6 +80,8 @@ steps:
   - name: terraform-apply
     image: hashicorp/terraform:1.5
     volumes:
+      - name: cachetflock
+        path: /drone/src/terraform/.terraform.lock.hcl
       - name: cacheterraform
         path: /drone/src/terraform/.terraform
     environment:
@@ -107,6 +113,9 @@ volumes:
      temp: {}
    - name: cachenpm
      temp: {}
+   - name: cachetflock
+     host:
+       path: /var/cache/terraform/.terraform.lock.hcl
    - name: cacheterraform
      host:
        path: /var/cache/terraform
